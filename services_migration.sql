@@ -1,0 +1,8 @@
+CREATE TABLE services (
+    id INT AUTO_INCREMENT PRIMARY KEY,
+    service_name VARCHAR(100) NOT NULL,
+    service_type VARCHAR(50) NOT NULL DEFAULT 'Fixed',
+    price DECIMAL(10,2) NOT NULL,
+    active TINYINT(1) DEFAULT 1,
+    created_at TIMESTAMP DEFAULT CURRENT_TIMESTAMP
+);

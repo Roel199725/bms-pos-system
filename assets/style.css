@@ -1,0 +1,51 @@
+body{font-family:Arial;padding:20px;background:#f4f4f4}
+input, select, button{padding:8px;margin:5px}
+h2{color:#333}
+a{margin-right:10px}
+
+/* POS Search */
+.pos-container {
+    max-width: 600px;
+}
+
+.search-container input {
+    width: 100%;
+    padding: 10px;
+    font-size: 1rem;
+}
+
+#search-results {
+    border: 1px solid #ccc;
+    max-height: 300px;
+    overflow-y: auto;
+    background: #fff;
+}
+
+.search-result-item {
+    display: flex;
+    align-items: center;
+    padding: 10px;
+    cursor: pointer;
+    border-bottom: 1px solid #eee;
+}
+
+.search-result-item:hover {
+    background-color: #f0f0f0;
+}
+
+.search-result-item img {
+    margin-right: 15px;
+    border-radius: 4px;
+}
+
+.item-details strong {
+    font-size: 1.1rem;
+}
+
+.item-details span {
+    color: #555;
+}
+
+.sale-details {
+    margin-top: 20px;
+}
