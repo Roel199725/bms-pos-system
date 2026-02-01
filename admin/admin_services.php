@@ -6,19 +6,20 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
     if (!isset($_POST['csrf_token']) || !hash_equals($_SESSION['csrf_token'], $_POST['csrf_token'])) {
         die("Invalid CSRF token.");
     }
-    
+
     $service_name = trim($_POST['service_name'] ?? '');
     $service_type = 'Fixed'; // As per schema
+    $unit = 'SAMSTUDIO';
     $price = filter_input(INPUT_POST, 'price', FILTER_VALIDATE_FLOAT);
 
     if (!empty($service_name) && $price !== false && $price > 0) {
         $stmt = $conn->prepare(
-            "INSERT INTO services (service_name, service_type, price) VALUES (?, ?, ?)"
+            "INSERT INTO services (service_name, service_type, price, unit) VALUES (?, ?, ?, ?)"
         );
-        $stmt->bind_param("ssd", $service_name, $service_type, $price);
+        $stmt->bind_param("ssds", $service_name, $service_type, $price, $unit);
         $stmt->execute();
         $stmt->close();
-        
+
         header("Location: " . $_SERVER['PHP_SELF']);
         exit;
     }
@@ -61,7 +62,7 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
                     <a href="admin_service_delete.php?id=<?= $service['id'] ?>" onclick="return confirm('Are you sure?')">Delete</a>
                 </td>
             </tr>
-        <?php 
+        <?php
         endwhile;
         $stmt->close();
         ?>
