@@ -76,7 +76,7 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST' && isset($_POST['name'])) {
     ");
     
     $stmt->bind_param(
-        "ssssisdisss",
+        "ssssidsisss",
         $name,
         $brand,
         $category,
